@@ -29,4 +29,11 @@ public:
 
 	// Function to read dictionary from file
 	vector<string> readDictionary();
+
+	// Quicksort function to sort the dictionary
+	void quickSort(int left, int right);
+
+	// Helper function for quicksort to partition the array
+	int partition(int left, int right);
+
 }; // End class

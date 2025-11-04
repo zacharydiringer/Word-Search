@@ -56,10 +56,28 @@ void findMatches(const dictionary& dict, const grid& g) {
 } // End function
 
 // Function to search the grid
-void search()
+void search(int sortType)
 {
     dictionary dict;
-	dict.selectionSort(); //sort the dictionary
+
+    if (sortType == 1) {
+		dict.quickSort(0, dict.readDictionary().size() - 1); //sort the dictionary using quick sort
+	} // End if
+
+    else if (sortType == 2) {
+		dict.selectionSort(); //sort the dictionary using selection sort
+	} // End else if
+
+    else if (sortType == 3) {
+		// dict.heapSort(); //sort the dictionary using heapsort
+		a = 1; // Placeholder to avoid compilation error
+    } // End else if
+
+    else {
+        cout << "Invalid sort type selected. Proceeding with selection sort as default." << endl;
+        dict.selectionSort(); //sort the dictionary using selection sort
+	} // End else
+
     vector<string> dictVector = dict.readDictionary(); // Store dictionary as a vector
 
     grid gr;
@@ -87,6 +105,12 @@ void search()
 
 int main()
 {
-    search();
+	cout << "Select sorting algorithm for dictionary:\n";
+	cout << "1. Quick Sort\n";
+	cout << "2. Selection Sort\n";
+	cout << "3. Heap Sort\n";
+	int sortType;
+	cin >> sortType;
+    search(sortType);
     return 0;
 } // End function

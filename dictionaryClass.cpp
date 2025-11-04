@@ -72,3 +72,43 @@ ostream& operator<<(ostream& os, const dictionary& resp) {
 vector<string> dictionary::readDictionary() {
 	return words;
 } // End function
+
+// Quicksort function to sort the dictionary
+void dictionary::quickSort(int left, int right) {
+	// Base case: Left index is not less than right index
+	// Recursive case: Left index is less than right index
+	if (left < right) {
+		// Partition the array
+		int pivotIndex = partition(left, right);
+
+		// Recursively sort the sub-arrays
+		quickSort(left, pivotIndex - 1);
+		quickSort(pivotIndex + 1, right);
+	} // End if
+} // End function
+
+// Helper function for quicksort to partition the array
+int dictionary::partition(int left, int right) {
+
+	// Choose the rightmost element as pivot
+	string pivot = words[right];
+
+	// Pointer for the greater element
+	int i = left - 1;
+
+	// Traverse through all elements
+	for (int j = left; j < right; j++) {
+		// If current element is smaller than or equal to pivot, swap 
+		// it with the greater element pointed by i
+		if (words[j] <= pivot) {
+			i++;
+			swap(words[i], words[j]);
+		} // End if
+	} // End for
+
+	// Swap the pivot element with the greater element specified by i
+	swap(words[i + 1], words[right]);
+
+	// Return the position of the pivot element after partition
+	return i + 1;
+} // End function
